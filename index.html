@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 Birthday Wishes Generator 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 40px;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            background: linear-gradient(45deg, #ff6b6b, #feca57, #ff9ff3, #54a0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #333;
+            font-weight: 300;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #ff6b6b;
+            box-shadow: 0 0 20px rgba(255, 107, 107, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .generate-btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
+        }
+
+        .wish-container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            margin-top: 30px;
+            display: none;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .wish-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .wish-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        .wish-text {
+            font-size: 1.4em;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 20px;
+        }
+
+        .name-highlight {
+            font-size: 1.8em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #feca57, #ff9ff3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .age-highlight {
+            font-size: 2em;
+            font-weight: bold;
+            color: #feca57;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .copy-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .floating-balloons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: float 6s infinite ease-in-out;
+        }
+
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: #333;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5em; }
+            .form-container, .wish-container { padding: 25px; }
+            .wish-text { font-size: 1.2em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-balloons" id="balloons"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🎉 Birthday Wishes 🎂</h1>
+            <p>Create personalized birthday messages in seconds!</p>
+        </div>
+
+        <div class="form-container">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" placeholder="Enter the birthday person's name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="age">Age (optional):</label>
+                <input type="number" id="age" placeholder="Enter age" min="1" max="150">
+            </div>
+            
+            <div class="form-group">
+                <label for="relationship">Relationship:</label>
+                <select id="relationship">
+                    <option value="">Select relationship</option>
+                    <option value="friend">Friend</option>
+                    <option value="family">Family Member</option>
+                    <option value="colleague">Colleague</option>
+                    <option value="partner">Partner/Love</option>
+                    <option value="child">Child</option>
+                    <option value="sibling">Sibling</option>
+                </select>
+            </div>
+            
+            <button class="generate-btn" onclick="generateWish()">✨ Generate Birthday Wish ✨</button>
+        </div>
+
+        <div class="wish-container" id="wishContainer">
+            <div class="wish-card">
+                <div class="wish-text" id="wishText"></div>
+                <button class="copy-btn" onclick="copyWish()">📋 Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create floating balloons
+        function createBalloons() {
+            const balloonsContainer = document.getElementById('balloons');
+            for (let i = 0; i < 15; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 100 + '%';
+                balloon.style.animationDelay = Math.random() * 6 + 's';
+                balloon.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                const colors = ['#ff6b6b', '#feca57', '#ff9ff3', '#54a0ff', '#5f27cd'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.background = `linear-gradient(45deg, ${color}, ${lightenColor(color)})`;
+                balloonsContainer.appendChild(balloon);
+            }
+        }
+
+        function lightenColor(color) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const amt = 50;
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (0x1000000 + (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+                (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+                (B < 255 ? B < 1 ? 0 : B : 255)).toString(16).slice(1);
+        }
+
+        const wishes = {
+            friend: [
+                "Happy Birthday, {name}! 🎉 You're not just a friend, you're family. May this year bring you endless adventures, laughter that makes your belly hurt, and dreams that come true!",
+                "Cheers to you, {name}! 🥳 Another trip around the sun and you're still the coolest person I know. Here's to more memories, inside jokes, and epic hangouts!",
+                "Happy Birthday {name}! 🎂 You're the friend who makes every day brighter. May your special day be filled with love, cake, and all your favorite things!"
+            ],
+            family: [
+                "Happy Birthday, {name}! 👨‍👩‍👧‍👦 Family means everything, and you're the heart of ours. Wishing you a year filled with health, happiness, and beautiful moments together!",
+                "To {name}, the best {relationship} ever! 🎈 Your love and support mean the world to us. May God bless you with another year of joy, peace, and prosperity!",
+                "Happy Birthday {name}! 💝 In our family, you're truly one of a kind. Here's to celebrating you and all the love you bring into our lives!"
+            ],
+            colleague: [
+                "Happy Birthday, {name}! 💼 You're not just a great colleague, you're an inspiration. Wishing you success, happiness, and a fantastic year ahead!",
+                "Cheers to {name}! 🎉 Another year wiser and even more awesome at what you do. Have an amazing birthday filled with relaxation and celebration!",
+                "Happy Birthday {name}! 🌟 Your hard work and positive attitude make our team better. Enjoy your special day—you deserve it!"
+            ],
+            partner: [
+                "Happy Birthday, my love {name}! 💕 You make every day better just by being you. Here's to us, to love, and to many more birthdays together! ❤️",
+                "To {name}, the love of my life! 🎂 Every moment with you is a gift. Wishing you the happiest birthday and a future filled with our dreams coming true!",
+                "Happy Birthday, {name}! 💖 You're my everything. May this year bring you all the joy, love, and happiness you deserve—and more!"
+            ],
+            child: [
+                "Happy Birthday, my precious {name}! 🎈 You're growing up so fast, but you'll always be my little {age}-year-old miracle. I love you to the moon and back!",
+                "To my amazing {name}, Happy Birthday! 🎉 {age} years of pure joy and wonder. Keep shining bright, my little superstar!",
+                "Happy {age}th Birthday, {name}! 🌟 You've brought more happiness into our lives than we ever imagined. Here's to a day as special as you are!"
+            ],
+            sibling: [
+                "Happy Birthday, {name}! 👫 We've been through it all together, and I wouldn't trade you for anything. Here's to another year of adventures (and arguments)!",
+                "To my {relationship}, {name}! 🎂 You're my built-in best friend. Wishing you the best birthday ever and a year filled with awesomeness!",
+                "Happy Birthday {name}! 🥳 Siblings by chance, friends by choice. Love you always and forever!"
+            ],
+            default: [
+                "Happy Birthday, {name}! 🎉 Wishing you a day filled with love, laughter, and all your favorite things. May this new year of life bring you endless joy and success!",
+                "Cheers to {name} on your special day! 🎂 Here's to health, happiness, and beautiful moments ahead. You deserve the very best!",
+                "Happy Birthday {name}! 🌟 Another year older, another year wiser, and still absolutely fabulous. Celebrate big—you've earned it!"
+            ]
+        };
+
+        function generateWish() {
+            const name = document.getElementById('name').value.trim();
+            const age = document.getElementById('age').value;
+            const relationship = document.getElementById('relationship').value;
+
+            if (!name) {
+                alert('Please enter a name! 🎈');
+                return;
+            }
+
+            const category = relationship || 'default';
+            const wishArray = wishes[category] || wishes.default;
+            const randomWish = wishArray[Math.floor(Math.random() * wishArray.length)];
+
+            let finalWish = randomWish
+                .replace(/{name}/g, `<span class="name-highlight">${name}</span>`)
+                .replace(/{age}/g, `<span class="age-highlight">${age}</span>`)
+                .replace(/{relationship}/g, relationship.charAt(0).toUpperCase() + relationship.slice(1));
+
+            document.getElementById('wishText').innerHTML = finalWish;
+            document.getElementById('wishContainer').style.display = 'block';
+            document.getElementById('wishContainer').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyWish() {
+            const wishText = document.getElementById('wishText').innerText;
+            navigator.clipboard.writeText(wishText).then(() => {
+                const btn = event.target;
+                const originalText = btn.innerText;
+                btn.innerText = '✅ Copied!';
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                }, 2000);
+            });
+        }
+
+        // Initialize balloons on load
+        window.addEventListener('load', createBalloons);
+
+        // Enter key support
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateWish();
+            }
+        });
+    </script>
+</body>
+</html>
